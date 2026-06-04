@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mvano Ivan — Portfolio</title>
+<meta name="description" content="Portfolio of Mvano Ivan — Creative Developer & UI/UX Designer based in Kigali, Rwanda.">
+<meta name="author" content="Mvano Ivan">
+<meta property="og:title" content="Mvano Ivan — Portfolio">
+<meta property="og:description" content="Creative Developer & UI/UX Designer based in Kigali, Rwanda. Crafting memorable digital experiences.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FF8C00">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -34,6 +40,9 @@
     --skill-card-hover: #e8dfc8;
     --portrait-bg:   #e8dfc8;
     --timeline-dot-bg: #f5f0e8;
+    --proj-text: #f0ece4;
+    --proj-text-sub: rgba(245,240,232,.55);
+    --proj-text-hi:  rgba(245,240,232,.45);
   }
 
   /* ══════════════════════════════════
@@ -61,6 +70,9 @@
     --skill-card-hover: #111111;
     --portrait-bg:   #111111;
     --timeline-dot-bg: #000000;
+    --proj-text: #f0ece4;
+    --proj-text-sub: rgba(240,236,228,.5);
+    --proj-text-hi:  rgba(240,236,228,.38);
   }
 
   html { scroll-behavior: smooth; }
@@ -68,9 +80,11 @@
     font-family: 'DM Sans', sans-serif;
     background: var(--bg-page);
     color: var(--ink);
-    cursor: none;
     overflow-x: hidden;
     transition: background .35s, color .35s;
+  }
+  @media (pointer: fine) {
+    body { cursor: none; }
   }
 
   /* ── Cursor ── */
@@ -81,6 +95,10 @@
     transform: translate(-50%, -50%);
     transition: width .2s, height .2s, background-color .2s;
     mix-blend-mode: normal;
+    display: none;
+  }
+  @media (pointer: fine) {
+    .cursor { display: block; }
   }
   .cursor.expand { width: 36px; height: 36px; background: var(--accent2); }
 
@@ -117,8 +135,23 @@
   }
   .toggle-btn:hover { color: var(--ink); border-color: var(--ink); }
   .toggle-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .lang-group { display: flex; }
-  .lang-group .toggle-btn:first-child { border-right: none; }
+  .lang-group { display: flex; gap: .5rem; }
+  .lang-btn {
+    display: flex; align-items: center; gap: .5rem;
+    font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted); background: none; border: 1px solid var(--border);
+    padding: .3rem .75rem .3rem .4rem; cursor: none;
+    transition: color .2s, border-color .2s, background .2s;
+    font-family: 'DM Sans', sans-serif; border-radius: 2px;
+  }
+  .lang-btn:hover { color: var(--ink); border-color: var(--ink); }
+  .lang-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .lang-btn .flag {
+    width: 22px; height: 15px; border-radius: 1px;
+    overflow: hidden; flex-shrink: 0; display: block;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.12);
+  }
+  .lang-btn .flag svg { width: 100%; height: 100%; display: block; }
 
   /* ── Hero ── */
   .hero {
@@ -174,30 +207,16 @@
   }
   .portrait-initials { font-family: 'Playfair Display', serif; font-size: 5.5rem; font-weight: 900; color: var(--accent); opacity: .35; }
 
-  /* Photo upload */
-  .photo-placeholder {
-    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
-    cursor: none; transition: background .2s;
+  /* Photo fallback */
+  .photo-fallback {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 1rem;
   }
-  .photo-placeholder:hover { background: rgba(255,140,0,.06); }
-  .photo-placeholder-inner {
-    display: flex; flex-direction: column; align-items: center; gap: 1rem;
-    color: var(--accent); text-align: center;
+  .photo-hint {
+    font-size: .7rem; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted); text-align: center; line-height: 1.7; opacity: .7;
   }
-  .photo-placeholder-inner p {
-    font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
-    line-height: 1.7; color: var(--muted);
-  }
-  .photo-placeholder-inner svg { opacity: .7; }
-  .photo-change-btn {
-    position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%);
-    background: rgba(0,0,0,.55); color: #fff; border: none;
-    font-size: .65rem; letter-spacing: .1em; text-transform: uppercase;
-    padding: .4rem 1rem; cursor: none; opacity: 0;
-    transition: opacity .2s; backdrop-filter: blur(4px);
-    font-family: 'DM Sans', sans-serif; white-space: nowrap;
-  }
-  .portrait-img:hover .photo-change-btn { opacity: 1; }
   .tag-badge {
     position: absolute; bottom: 28px; left: -32px; z-index: 2;
     background: var(--ink); color: var(--cream);
@@ -234,7 +253,7 @@
   /* ── Projects section ── */
   .projects-section { background: var(--bg-projects); padding: 7rem 5rem; transition: background .35s; }
   .projects-section .section-label { color: var(--accent); }
-  .projects-section .section-title { color: #f0ece4; }
+  .projects-section .section-title { color: var(--proj-text); }
   .projects-featured { display: grid; gap: 3rem; margin-top: 4rem; }
 
   .project-card-big {
@@ -255,14 +274,14 @@
 
   .project-info { padding: 3.5rem 3rem; display: flex; flex-direction: column; justify-content: center; }
   .project-type { font-size: .65rem; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.2rem; }
-  .project-title-big { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem,2.8vw,2.6rem); font-weight: 900; color: #f0ece4; line-height: 1.1; margin-bottom: 1.2rem; }
-  .project-desc-big { font-size: .92rem; line-height: 1.8; color: var(--text-on-dark); margin-bottom: 2rem; font-weight: 300; transition: color .35s; }
+  .project-title-big { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem,2.8vw,2.6rem); font-weight: 900; color: var(--proj-text); line-height: 1.1; margin-bottom: 1.2rem; }
+  .project-desc-big { font-size: .92rem; line-height: 1.8; color: var(--proj-text-sub); margin-bottom: 2rem; font-weight: 300; transition: color .35s; }
   .project-highlights { list-style: none; margin-bottom: 2rem; }
-  .project-highlights li { font-size: .82rem; color: var(--text-on-dark2); padding: .5rem 0; border-bottom: 1px solid rgba(255,255,255,.06); display: flex; align-items: center; gap: .75rem; transition: color .35s; }
+  .project-highlights li { font-size: .82rem; color: var(--proj-text-hi); padding: .5rem 0; border-bottom: 1px solid rgba(255,255,255,.06); display: flex; align-items: center; gap: .75rem; transition: color .35s; }
   .project-highlights li::before { content: '→'; color: var(--accent); font-size: .75rem; flex-shrink: 0; }
   .project-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
   .project-tag { font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,140,0,.9); border: 1px solid rgba(255,140,0,.35); padding: .3rem .8rem; }
-  .project-cta { display: inline-flex; align-items: center; gap: .6rem; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: #f0ece4; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.2); padding-bottom: 2px; transition: color .2s, border-color .2s; align-self: flex-start; }
+  .project-cta { display: inline-flex; align-items: center; gap: .6rem; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--proj-text); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.2); padding-bottom: 2px; transition: color .2s, border-color .2s; align-self: flex-start; }
   .project-cta:hover { color: var(--accent); border-color: var(--accent); }
 
   /* ── Experience ── */
@@ -294,8 +313,11 @@
 
   /* ── Responsive ── */
   @media (max-width: 1024px) {
-    .hero { grid-template-columns: 1fr; padding: 7rem 2.5rem 4rem; }
-    .hero-visual { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 2.5rem 4rem; text-align: center; }
+    .hero-visual { display: flex; justify-content: center; margin-top: 3rem; }
+    .portrait-frame { width: 260px; height: 320px; }
+    .tag-badge { left: 0; bottom: -20px; font-size: .6rem; }
+    .cta-row { justify-content: center; }
     nav { padding: 1.5rem 2rem; }
     .nav-links { gap: 1rem; }
     .section, .projects-section, .experience-section, .contact-section { padding: 5rem 2.5rem; }
@@ -325,8 +347,45 @@
   </ul>
   <div class="nav-controls">
     <div class="lang-group">
-      <button class="toggle-btn active" id="btn-en" onclick="setLang('en')">EN</button>
-      <button class="toggle-btn"        id="btn-rw" onclick="setLang('rw')">RW</button>
+      <!-- English — UK flag -->
+      <button class="lang-btn active" id="btn-en" onclick="setLang('en')">
+        <span class="flag">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30">
+            <rect width="60" height="30" fill="#012169"/>
+            <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+            <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/>
+            <path d="M30,0 V30 M0,15 H60" stroke="#fff" stroke-width="10"/>
+            <path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/>
+          </svg>
+        </span>
+        EN
+      </button>
+      <!-- Kinyarwanda — Rwanda flag -->
+      <button class="lang-btn" id="btn-rw" onclick="setLang('rw')">
+        <span class="flag">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30">
+            <rect width="60" height="30" fill="#20603D"/>
+            <rect width="60" height="22.5" fill="#FAD201"/>
+            <rect width="60" height="11.25" fill="#20603D"/>
+            <!-- Sun -->
+            <circle cx="45" cy="7" r="3.5" fill="#1F75FE" opacity="0"/>
+            <g transform="translate(46,5.5)">
+              <circle cx="0" cy="0" r="2.8" fill="#FAD201"/>
+              <g stroke="#FAD201" stroke-width="1.1">
+                <line x1="0" y1="-5" x2="0" y2="-3.5"/>
+                <line x1="0" y1="3.5" x2="0" y2="5"/>
+                <line x1="-5" y1="0" x2="-3.5" y2="0"/>
+                <line x1="3.5" y1="0" x2="5" y2="0"/>
+                <line x1="-3.5" y1="-3.5" x2="-2.5" y2="-2.5"/>
+                <line x1="2.5" y1="2.5" x2="3.5" y2="3.5"/>
+                <line x1="3.5" y1="-3.5" x2="2.5" y2="-2.5"/>
+                <line x1="-2.5" y1="2.5" x2="-3.5" y2="3.5"/>
+              </g>
+            </g>
+          </svg>
+        </span>
+        RW
+      </button>
     </div>
     <button class="toggle-btn" id="btn-theme" onclick="toggleTheme()">
       <span id="theme-icon">🌙</span> <span id="theme-label">Dark</span>
@@ -351,26 +410,26 @@
     <div class="portrait-frame">
       <div class="portrait-shadow"></div>
       <div class="portrait-img" id="portrait-img">
-        <!-- Hidden file input -->
-        <input type="file" id="photo-input" accept="image/*" style="display:none" onchange="loadPhoto(event)">
-        <!-- Placeholder shown before photo -->
-        <div class="photo-placeholder" id="photo-placeholder" onclick="document.getElementById('photo-input').click()">
-          <div class="photo-placeholder-inner">
-            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
-              <polyline points="21 15 16 10 5 21"/>
-            </svg>
-            <p>Click to add<br>your photo</p>
-          </div>
+        <!--
+          ══════════════════════════════════════════════════
+          TO ADD YOUR PHOTO:
+          Replace the src below with your image URL, e.g:
+            src="https://yoursite.com/photo.jpg"
+          or a relative path if deploying a folder:
+            src="photo.jpg"
+          ══════════════════════════════════════════════════
+        -->
+        <img
+          id="photo-display"
+          src=""
+          alt="Mvano Ivan"
+          onerror="this.style.display='none'; document.getElementById('photo-fallback').style.display='flex';"
+          style="width:100%;height:100%;object-fit:cover;object-position:center top;display:none;">
+        <!-- Fallback shown when no photo src is set -->
+        <div id="photo-fallback" class="photo-fallback" style="display:flex;">
+          <span class="portrait-initials">MI</span>
+          <p class="photo-hint">Add your photo URL<br>in the HTML source</p>
         </div>
-        <!-- Photo shown after upload -->
-        <img id="photo-display" src="" alt="Mvano Ivan"
-          style="display:none;width:100%;height:100%;object-fit:cover;object-position:center top;">
-        <!-- Change photo overlay -->
-        <button class="photo-change-btn" id="photo-change-btn"
-          style="display:none" onclick="document.getElementById('photo-input').click()">
-          ✎ Change photo
-        </button>
       </div>
       <div class="tag-badge" data-key="hero_open">Open to Projects</div>
     </div>
@@ -438,7 +497,6 @@
   <div class="projects-featured">
     <!-- PROJECT 1 — TEMBERA URWANDA -->
     <div class="project-card-big fade-up">
-     
       <div class="project-visual tembera-bg">
         <div class="project-visual-num">01 / 2024</div>
         <div class="project-visual-label">TEMBERA<br>URWANDA</div>
@@ -487,7 +545,7 @@
         <a href="#" class="project-cta" data-key="proj_cta">View Case Study ↗</a>
       </div>
       <div class="project-visual flavour-bg">
-        <div class="project-visual-num">06 / 2026</div>
+        <div class="project-visual-num">02 / 2024</div>
         <div class="project-visual-label">FLAVOUR<br>NEST</div>
         <div class="project-visual-icon">🍽️</div>
       </div>
@@ -677,7 +735,7 @@ document.addEventListener('mousemove', e => {
   cursor.style.left = e.clientX + 'px';
   cursor.style.top  = e.clientY + 'px';
 });
-document.querySelectorAll('a, button, .project-card-big, .skill-card').forEach(el => {
+document.querySelectorAll('a, button, .project-card-big, .skill-card, .lang-btn, .photo-placeholder').forEach(el => {
   el.addEventListener('mouseenter', () => cursor.classList.add('expand'));
   el.addEventListener('mouseleave', () => cursor.classList.remove('expand'));
 });
@@ -689,26 +747,6 @@ const observer = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.1 });
 document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-
-/* ── Photo upload ── */
-function loadPhoto(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = function(e) {
-    const img = document.getElementById('photo-display');
-    const placeholder = document.getElementById('photo-placeholder');
-    const changeBtn = document.getElementById('photo-change-btn');
-    img.src = e.target.result;
-    img.style.display = 'block';
-    placeholder.style.display = 'none';
-    changeBtn.style.display = 'block';
-    // add cursor expand to portrait
-    document.getElementById('portrait-img').addEventListener('mouseenter', () => cursor.classList.add('expand'));
-    document.getElementById('portrait-img').addEventListener('mouseleave', () => cursor.classList.remove('expand'));
-  };
-  reader.readAsDataURL(file);
-}
 
 /* ── Marquee duplicate ── */
 const track = document.getElementById('marquee');
