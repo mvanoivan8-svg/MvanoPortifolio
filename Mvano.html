@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mvano Ivan — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* ══════════════════════════════════
+     LIGHT MODE (default)
+  ══════════════════════════════════ */
+  :root {
+    --ink:     #0e0e0e;
+    --cream:   #f5f0e8;
+    --warm:    #e8dfc8;
+    --accent:  #FF8C00;
+    --accent2: #2b4d6f;
+    --muted:   #6b6459;
+    --border:  #ccc4b4;
+
+    /* section-specific */
+    --bg-page:       #f5f0e8;   /* body / hero / about / experience */
+    --bg-marquee:    #0e0e0e;   /* marquee strip */
+    --bg-projects:   #1a1a1a;   /* projects section */
+    --bg-contact:    #e8dfc8;   /* contact section */
+    --bg-footer:     #0e0e0e;   /* footer */
+    --bg-nav:        #f5f0e8;
+
+    --text-on-dark:  rgba(245,240,232,.55);  /* project card body text */
+    --text-on-dark2: rgba(245,240,232,.45);  /* highlights */
+    --skill-card-bg: #f5f0e8;
+    --skill-card-hover: #e8dfc8;
+    --portrait-bg:   #e8dfc8;
+    --timeline-dot-bg: #f5f0e8;
+  }
+
+  /* ══════════════════════════════════
+     DARK MODE — body.dark
+  ══════════════════════════════════ */
+  body.dark {
+    --ink:     #f0ece4;
+    --cream:   #000000;
+    --warm:    #111111;
+    --accent:  #FFA333;
+    --accent2: #3d6a94;
+    --muted:   #aaa49a;
+    --border:  #2a2a2a;
+
+    --bg-page:       #000000;
+    --bg-marquee:    #000000;
+    --bg-projects:   #000000;
+    --bg-contact:    #0a0a0a;
+    --bg-footer:     #000000;
+    --bg-nav:        #000000;
+
+    --text-on-dark:  rgba(240,236,228,.5);
+    --text-on-dark2: rgba(240,236,228,.38);
+    --skill-card-bg: #000000;
+    --skill-card-hover: #111111;
+    --portrait-bg:   #111111;
+    --timeline-dot-bg: #000000;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg-page);
+    color: var(--ink);
+    cursor: none;
+    overflow-x: hidden;
+    transition: background .35s, color .35s;
+  }
+
+  /* ── Cursor ── */
+  .cursor {
+    position: fixed; width: 12px; height: 12px;
+    background: var(--accent); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width .2s, height .2s, background-color .2s;
+    mix-blend-mode: normal;
+  }
+  .cursor.expand { width: 36px; height: 36px; background: var(--accent2); }
+
+  /* ── Nav ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.6rem 5rem;
+    background: var(--bg-nav);
+    border-bottom: 1px solid var(--border);
+    transition: background .35s, border-color .35s;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700; letter-spacing: .04em;
+    color: var(--ink); text-decoration: none; transition: color .35s;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+  .nav-links a {
+    font-size: .75rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ── Toggle buttons ── */
+  .nav-controls { display: flex; align-items: center; gap: .75rem; }
+  .toggle-btn {
+    display: flex; align-items: center; gap: .4rem;
+    font-size: .68rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--muted); background: none; border: 1px solid var(--border);
+    padding: .35rem .85rem; cursor: none;
+    transition: color .2s, border-color .2s, background .2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .toggle-btn:hover { color: var(--ink); border-color: var(--ink); }
+  .toggle-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .lang-group { display: flex; }
+  .lang-group .toggle-btn:first-child { border-right: none; }
+
+  /* ── Hero ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; padding: 9rem 5rem 5rem;
+    position: relative; overflow: hidden;
+    background: var(--bg-page); transition: background .35s;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -12%; right: -6%;
+    width: 540px; height: 540px; border-radius: 50%;
+    background: var(--warm); z-index: 0; transition: background .35s;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .eyebrow {
+    display: flex; align-items: center; gap: .8rem;
+    font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.6rem;
+  }
+  .eyebrow::before { content: ''; display: inline-block; width: 32px; height: 1px; background: var(--accent); }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.8rem, 7vw, 6.2rem);
+    font-weight: 900; line-height: 1; letter-spacing: -.02em;
+    color: var(--ink); margin-bottom: 1.6rem; transition: color .35s;
+  }
+  .hero-name em { font-style: italic; color: var(--accent); }
+  .hero-bio { font-size: 1.05rem; line-height: 1.8; color: var(--muted); max-width: 440px; margin-bottom: 3rem; font-weight: 300; }
+  .cta-row { display: flex; gap: 1.5rem; align-items: center; }
+  .btn-primary {
+    background: var(--ink); color: var(--cream);
+    padding: .9rem 2.2rem; font-size: .75rem; letter-spacing: .12em;
+    text-transform: uppercase; text-decoration: none;
+    border: 2px solid var(--ink); transition: background .25s, border-color .25s, color .35s;
+  }
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-outline {
+    color: var(--ink); padding: .9rem 2.2rem;
+    font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+    text-decoration: none; border: 2px solid var(--border); transition: border-color .25s, color .35s;
+  }
+  .btn-outline:hover { border-color: var(--ink); }
+
+  /* ── Portrait ── */
+  .hero-visual { position: relative; z-index: 1; display: flex; justify-content: center; align-items: center; }
+  .portrait-frame { width: 380px; height: 460px; position: relative; }
+  .portrait-shadow { position: absolute; bottom: -22px; right: -22px; width: 100%; height: 100%; background: var(--accent2); opacity: .15; }
+  .portrait-img {
+    position: relative; z-index: 1; width: 100%; height: 100%;
+    background: var(--portrait-bg); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; transition: background .35s, border-color .35s;
+  }
+  .portrait-initials { font-family: 'Playfair Display', serif; font-size: 5.5rem; font-weight: 900; color: var(--accent); opacity: .35; }
+
+  /* Photo upload */
+  .photo-placeholder {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    cursor: none; transition: background .2s;
+  }
+  .photo-placeholder:hover { background: rgba(255,140,0,.06); }
+  .photo-placeholder-inner {
+    display: flex; flex-direction: column; align-items: center; gap: 1rem;
+    color: var(--accent); text-align: center;
+  }
+  .photo-placeholder-inner p {
+    font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
+    line-height: 1.7; color: var(--muted);
+  }
+  .photo-placeholder-inner svg { opacity: .7; }
+  .photo-change-btn {
+    position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%);
+    background: rgba(0,0,0,.55); color: #fff; border: none;
+    font-size: .65rem; letter-spacing: .1em; text-transform: uppercase;
+    padding: .4rem 1rem; cursor: none; opacity: 0;
+    transition: opacity .2s; backdrop-filter: blur(4px);
+    font-family: 'DM Sans', sans-serif; white-space: nowrap;
+  }
+  .portrait-img:hover .photo-change-btn { opacity: 1; }
+  .tag-badge {
+    position: absolute; bottom: 28px; left: -32px; z-index: 2;
+    background: var(--ink); color: var(--cream);
+    font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+    padding: .6rem 1.3rem; transition: background .35s, color .35s;
+  }
+  .tag-badge::before { content: ''; display: inline-block; width: 6px; height: 6px; background: #5cc87e; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+
+  /* ── Marquee ── */
+  .marquee-wrap { background: var(--bg-marquee); padding: 1rem 0; overflow: hidden; transition: background .35s; }
+  .marquee-track { display: flex; gap: 0; width: max-content; animation: marquee 22s linear infinite; }
+  .marquee-item { font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: #f5f0e8; opacity: .55; padding: 0 2.5rem; white-space: nowrap; }
+  .marquee-dot { color: var(--accent); opacity: 1 !important; padding: 0 .2rem; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── About / generic sections ── */
+  .section { padding: 7rem 5rem; background: var(--bg-page); transition: background .35s; }
+  .section-label { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: .75rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; line-height: 1.15; color: var(--ink); margin-bottom: 2rem; transition: color .35s; }
+
+  /* ── Stats ── */
+  .stats-row { display: flex; gap: 4rem; padding: 3rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 4rem 0; transition: border-color .35s; }
+  .stat-number { font-family: 'Playfair Display', serif; font-size: 3.6rem; font-weight: 900; line-height: 1; color: var(--ink); margin-bottom: .4rem; transition: color .35s; }
+  .stat-label { font-size: .78rem; color: var(--muted); letter-spacing: .06em; }
+
+  /* ── Skills ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5px; background: var(--border); border: 1.5px solid var(--border); margin-top: 3rem; transition: background .35s, border-color .35s; }
+  .skill-card { background: var(--skill-card-bg); padding: 2rem 1.8rem; transition: background .2s; }
+  .skill-card:hover { background: var(--skill-card-hover); }
+  .skill-icon { font-size: 1.5rem; color: var(--accent); margin-bottom: 1rem; }
+  .skill-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: .5rem; color: var(--ink); transition: color .35s; }
+  .skill-desc { font-size: .82rem; color: var(--muted); line-height: 1.65; }
+
+  /* ── Projects section ── */
+  .projects-section { background: var(--bg-projects); padding: 7rem 5rem; transition: background .35s; }
+  .projects-section .section-label { color: var(--accent); }
+  .projects-section .section-title { color: #f0ece4; }
+  .projects-featured { display: grid; gap: 3rem; margin-top: 4rem; }
+
+  .project-card-big {
+    display: grid; grid-template-columns: 1fr 1fr;
+    border: 1px solid rgba(255,255,255,.09);
+    position: relative; overflow: hidden; transition: border-color .3s;
+  }
+  .project-card-big:hover { border-color: rgba(255,255,255,.25); }
+  .project-card-big.reverse { direction: rtl; }
+  .project-card-big.reverse > * { direction: ltr; }
+
+  .project-visual { position: relative; min-height: 380px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .tembera-bg { background: linear-gradient(135deg, #1a3a2a 0%, #2d6a4f 50%, #52b788 100%); }
+  .flavour-bg  { background: linear-gradient(135deg, #3d1a0a 0%, #7c3003 50%, #e85d04 100%); }
+  .project-visual-label { font-family: 'Playfair Display', serif; font-size: clamp(3rem,5vw,5rem); font-weight: 900; color: rgba(255,255,255,.12); letter-spacing: -.02em; text-align: center; padding: 2rem; line-height: 1.05; user-select: none; }
+  .project-visual-icon { position: absolute; bottom: 2rem; right: 2rem; font-size: 3rem; opacity: .55; }
+  .project-visual-num { position: absolute; top: 1.5rem; left: 1.5rem; font-size: .65rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.35); }
+
+  .project-info { padding: 3.5rem 3rem; display: flex; flex-direction: column; justify-content: center; }
+  .project-type { font-size: .65rem; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.2rem; }
+  .project-title-big { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem,2.8vw,2.6rem); font-weight: 900; color: #f0ece4; line-height: 1.1; margin-bottom: 1.2rem; }
+  .project-desc-big { font-size: .92rem; line-height: 1.8; color: var(--text-on-dark); margin-bottom: 2rem; font-weight: 300; transition: color .35s; }
+  .project-highlights { list-style: none; margin-bottom: 2rem; }
+  .project-highlights li { font-size: .82rem; color: var(--text-on-dark2); padding: .5rem 0; border-bottom: 1px solid rgba(255,255,255,.06); display: flex; align-items: center; gap: .75rem; transition: color .35s; }
+  .project-highlights li::before { content: '→'; color: var(--accent); font-size: .75rem; flex-shrink: 0; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
+  .project-tag { font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,140,0,.9); border: 1px solid rgba(255,140,0,.35); padding: .3rem .8rem; }
+  .project-cta { display: inline-flex; align-items: center; gap: .6rem; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: #f0ece4; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.2); padding-bottom: 2px; transition: color .2s, border-color .2s; align-self: flex-start; }
+  .project-cta:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ── Experience ── */
+  .experience-section { padding: 7rem 5rem; display: grid; grid-template-columns: 1fr 2fr; gap: 6rem; background: var(--bg-page); transition: background .35s; }
+  .timeline { border-left: 1px solid var(--border); padding-left: 2.5rem; transition: border-color .35s; }
+  .timeline-item { position: relative; margin-bottom: 3.5rem; }
+  .timeline-item::before { content: ''; position: absolute; left: -2.65rem; top: .5rem; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); border: 2px solid var(--timeline-dot-bg); outline: 1px solid var(--border); transition: border-color .35s; }
+  .timeline-date { font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: .4rem; }
+  .timeline-role { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: .25rem; color: var(--ink); transition: color .35s; }
+  .timeline-company { font-size: .82rem; color: var(--muted); margin-bottom: .75rem; }
+  .timeline-desc { font-size: .83rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── Contact ── */
+  .contact-section { background: var(--bg-contact); padding: 9rem 5rem; text-align: center; position: relative; overflow: hidden; transition: background .35s; }
+  .contact-section::before { content: 'CONTACT'; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-family: 'Playfair Display', serif; font-size: 17rem; font-weight: 900; color: var(--border); opacity: .2; letter-spacing: -.06em; pointer-events: none; white-space: nowrap; transition: color .35s; }
+  .contact-email { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem,3.5vw,3rem); font-weight: 700; color: var(--ink); text-decoration: none; display: block; margin: 2rem 0; position: relative; z-index: 1; transition: color .2s; }
+  .contact-email:hover { color: var(--accent); }
+  .social-links { display: flex; justify-content: center; gap: 2rem; position: relative; z-index: 1; margin-top: 2.5rem; }
+  .social-link { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding-bottom: 2px; border-bottom: 1px solid var(--border); transition: color .2s, border-color .2s; }
+  .social-link:hover { color: var(--ink); border-color: var(--ink); }
+
+  /* ── Footer ── */
+  footer { background: var(--bg-footer); padding: 2rem 5rem; display: flex; justify-content: space-between; align-items: center; transition: background .35s; }
+  footer p { font-size: .72rem; color: rgba(245,240,232,.3); letter-spacing: .06em; }
+
+  /* ── Scroll animations ── */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity .75s ease, transform .75s ease; }
+  .fade-up.visible { opacity: 1; transform: none; }
+
+  /* ── Responsive ── */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; padding: 7rem 2.5rem 4rem; }
+    .hero-visual { display: none; }
+    nav { padding: 1.5rem 2rem; }
+    .nav-links { gap: 1rem; }
+    .section, .projects-section, .experience-section, .contact-section { padding: 5rem 2.5rem; }
+    .experience-section { grid-template-columns: 1fr; gap: 3rem; }
+    .project-card-big { grid-template-columns: 1fr; }
+    .project-card-big.reverse { direction: ltr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .stats-row { flex-wrap: wrap; gap: 2.5rem; }
+    footer { padding: 1.5rem 2rem; flex-direction: column; gap: .5rem; text-align: center; }
+    .nav-controls { gap: .4rem; }
+    .toggle-btn { padding: .3rem .6rem; font-size: .6rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <a href="#" class="nav-logo">MI</a>
+  <ul class="nav-links">
+    <li><a href="#about"      data-key="nav_about">About</a></li>
+    <li><a href="#work"       data-key="nav_work">Work</a></li>
+    <li><a href="#experience" data-key="nav_exp">Experience</a></li>
+    <li><a href="#contact"    data-key="nav_contact">Contact</a></li>
+  </ul>
+  <div class="nav-controls">
+    <div class="lang-group">
+      <button class="toggle-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+      <button class="toggle-btn"        id="btn-rw" onclick="setLang('rw')">RW</button>
+    </div>
+    <button class="toggle-btn" id="btn-theme" onclick="toggleTheme()">
+      <span id="theme-icon">🌙</span> <span id="theme-label">Dark</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="eyebrow fade-up" data-key="hero_available">Available for work</p>
+    <h1 class="hero-name fade-up">Mvano<br><em>Ivan</em></h1>
+    <p class="hero-bio fade-up" data-key="hero_bio">
+      Creative developer &amp; designer crafting memorable digital experiences. I bring ideas to life through clean code, purposeful design, and a deep love for detail.
+    </p>
+    <div class="cta-row fade-up">
+      <a href="#work"    class="btn-primary" data-key="hero_cta_work">View Work</a>
+      <a href="#contact" class="btn-outline"  data-key="hero_cta_contact">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="portrait-frame">
+      <div class="portrait-shadow"></div>
+      <div class="portrait-img" id="portrait-img">
+        <!-- Hidden file input -->
+        <input type="file" id="photo-input" accept="image/*" style="display:none" onchange="loadPhoto(event)">
+        <!-- Placeholder shown before photo -->
+        <div class="photo-placeholder" id="photo-placeholder" onclick="document.getElementById('photo-input').click()">
+          <div class="photo-placeholder-inner">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <p>Click to add<br>your photo</p>
+          </div>
+        </div>
+        <!-- Photo shown after upload -->
+        <img id="photo-display" src="" alt="Mvano Ivan"
+          style="display:none;width:100%;height:100%;object-fit:cover;object-position:center top;">
+        <!-- Change photo overlay -->
+        <button class="photo-change-btn" id="photo-change-btn"
+          style="display:none" onclick="document.getElementById('photo-input').click()">
+          ✎ Change photo
+        </button>
+      </div>
+      <div class="tag-badge" data-key="hero_open">Open to Projects</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee">
+    <span class="marquee-item">Web Development</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">UI/UX Design</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Brand Identity</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Full-Stack Engineering</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Creative Direction</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Product Design</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Motion Design</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Design Systems</span><span class="marquee-dot">·</span>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="section" id="about">
+  <p class="section-label fade-up" data-key="about_label">About Me</p>
+  <h2 class="section-title fade-up" data-key="about_title">Building things that<br>matter, beautifully.</h2>
+  <p class="fade-up" data-key="about_bio" style="max-width:640px;line-height:1.85;color:var(--muted);font-weight:300;font-size:1.05rem;">
+    I'm Mvano Ivan, a multidisciplinary creative based in Kigali. I specialize in building elegant digital products — from pixel-perfect interfaces to robust backend systems. My approach blends technical precision with genuine creative thinking.
+  </p>
+
+  <div class="stats-row fade-up">
+    <div><div class="stat-number">5+</div><div class="stat-label" data-key="stat_years">Years of Experience</div></div>
+    <div><div class="stat-number">40+</div><div class="stat-label" data-key="stat_projects">Projects Delivered</div></div>
+    <div><div class="stat-number">25+</div><div class="stat-label" data-key="stat_clients">Happy Clients</div></div>
+    <div><div class="stat-number">8</div><div class="stat-label" data-key="stat_awards">Awards &amp; Recognition</div></div>
+  </div>
+
+  <div class="skills-grid fade-up">
+    <div class="skill-card">
+      <div class="skill-icon">◈</div>
+      <div class="skill-name" data-key="sk1_name">Frontend Dev</div>
+      <div class="skill-desc" data-key="sk1_desc">Vue, React, Next.js, TypeScript, Tailwind — building interfaces that delight and perform.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">◇</div>
+      <div class="skill-name" data-key="sk2_name">UI / UX Design</div>
+      <div class="skill-desc" data-key="sk2_desc">Figma, user research, prototyping — designing flows that feel inevitable.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⬡</div>
+      <div class="skill-name" data-key="sk3_name">Backend Systems</div>
+      <div class="skill-desc" data-key="sk3_desc">Node.js, Python, PostgreSQL — scalable architecture under the hood.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">◎</div>
+      <div class="skill-name" data-key="sk4_name">Brand &amp; Identity</div>
+      <div class="skill-desc" data-key="sk4_desc">Visual identities that communicate essence and build lasting recognition.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROJECTS ═══ -->
+<section class="projects-section" id="work">
+  <p class="section-label fade-up" data-key="work_label">Featured Work</p>
+  <h2 class="section-title fade-up" data-key="work_title">Two projects that<br>define my craft.</h2>
+
+  <div class="projects-featured">
+    <!-- PROJECT 1 — TEMBERA URWANDA -->
+    <div class="project-card-big fade-up">
+      <div class="project-visual tembera-bg">
+        <div class="project-visual-num">01 / 2024</div>
+        <div class="project-visual-label">TEMBERA<br>URWANDA</div>
+        <div class="project-visual-icon">🌿</div>
+      </div>
+      <div class="project-info">
+        <p class="project-type" data-key="p1_type">Tourism &amp; Travel Platform</p>
+        <h3 class="project-title-big">Tembera Urwanda</h3>
+        <p class="project-desc-big" data-key="p1_desc">A comprehensive digital platform celebrating Rwanda's breathtaking landscapes, culture, and heritage. Designed to connect travellers with authentic Rwandan experiences — from the misty mountains of Volcanoes National Park to the shores of Lake Kivu.</p>
+        <ul class="project-highlights">
+          <li data-key="p1_h1">Interactive map of Rwanda's top destinations and hidden gems</li>
+          <li data-key="p1_h2">Tour booking engine with local guide profiles</li>
+          <li data-key="p1_h3">Multilingual support: Kinyarwanda, English, French</li>
+          <li data-key="p1_h4">Community storytelling — traveller photos &amp; reviews</li>
+        </ul>
+        <div class="project-tags">
+          <span class="project-tag">Vue.js</span>
+          <span class="project-tag">Node.js</span>
+          <span class="project-tag">Maps API</span>
+          <span class="project-tag">UI/UX Design</span>
+          <span class="project-tag">i18n</span>
+        </div>
+        <a href="#" class="project-cta" data-key="proj_cta">View Case Study ↗</a>
+      </div>
+    </div>
+
+    <!-- PROJECT 2 — FLAVOURNEST -->
+    <div class="project-card-big reverse fade-up">
+      <div class="project-info">
+        <p class="project-type" data-key="p2_type">Food &amp; Recipe Discovery App</p>
+        <h3 class="project-title-big">FlavourNest</h3>
+        <p class="project-desc-big" data-key="p2_desc">A vibrant recipe discovery and food community platform where home cooks and food lovers share, save, and explore dishes from across Africa and beyond. FlavourNest transforms the way people find and create meals together.</p>
+        <ul class="project-highlights">
+          <li data-key="p2_h1">Smart recipe search with dietary filters and cuisine tags</li>
+          <li data-key="p2_h2">Step-by-step cooking mode with timers &amp; ingredient scaling</li>
+          <li data-key="p2_h3">User profiles, collections, and social follows</li>
+          <li data-key="p2_h4">Local ingredient substitutions for East African markets</li>
+        </ul>
+        <div class="project-tags">
+          <span class="project-tag">React Native</span>
+          <span class="project-tag">Firebase</span>
+          <span class="project-tag">Figma</span>
+          <span class="project-tag">Mobile Design</span>
+          <span class="project-tag">Branding</span>
+        </div>
+        <a href="#" class="project-cta" data-key="proj_cta">View Case Study ↗</a>
+      </div>
+      <div class="project-visual flavour-bg">
+        <div class="project-visual-num">02 / 2024</div>
+        <div class="project-visual-label">FLAVOUR<br>NEST</div>
+        <div class="project-visual-icon">🍽️</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ═══ -->
+<section class="experience-section" id="experience">
+  <div>
+    <p class="section-label fade-up" data-key="exp_label">Experience</p>
+    <h2 class="section-title fade-up" data-key="exp_title">Where I've<br>been building.</h2>
+    <p class="fade-up" data-key="exp_intro" style="color:var(--muted);font-size:.9rem;line-height:1.8;margin-top:1rem;">
+      A journey through agencies, startups, and independent practice — each chapter sharpening a different edge.
+    </p>
+  </div>
+  <div class="timeline fade-up">
+    <div class="timeline-item">
+      <p class="timeline-date">2023 — Present</p>
+      <h3 class="timeline-role" data-key="e1_role">Senior Frontend Engineer</h3>
+      <p class="timeline-company" data-key="e1_co">Andela · Remote</p>
+      <p class="timeline-desc" data-key="e1_desc">Leading frontend architecture for enterprise SaaS clients across Africa and the US. Mentoring junior engineers and driving design system adoption.</p>
+    </div>
+    <div class="timeline-item">
+      <p class="timeline-date">2021 — 2023</p>
+      <h3 class="timeline-role" data-key="e2_role">UI/UX Designer &amp; Developer</h3>
+      <p class="timeline-company" data-key="e2_co">Pixel Labs · Kigali</p>
+      <p class="timeline-desc" data-key="e2_desc">Designed and built digital products for fintech and health clients. Led the end-to-end process from user research to production-ready code.</p>
+    </div>
+    <div class="timeline-item">
+      <p class="timeline-date">2020 — 2021</p>
+      <h3 class="timeline-role" data-key="e3_role">Junior Web Developer</h3>
+      <p class="timeline-company" data-key="e3_co">Irembo · Kigali</p>
+      <p class="timeline-desc" data-key="e3_desc">Contributed to Rwanda's digital government services platform. Built accessible, multilingual interfaces used by millions of citizens.</p>
+    </div>
+    <div class="timeline-item">
+      <p class="timeline-date">2019 — 2020</p>
+      <h3 class="timeline-role" data-key="e4_role">Freelance Designer</h3>
+      <p class="timeline-company" data-key="e4_co">Self-employed</p>
+      <p class="timeline-desc" data-key="e4_desc">Brand identities, landing pages, and mobile apps for local startups and NGOs across East Africa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="contact-section" id="contact">
+  <p class="section-label fade-up" data-key="contact_label" style="position:relative;z-index:1;">Get in Touch</p>
+  <h2 class="section-title fade-up" data-key="contact_title" style="position:relative;z-index:1;max-width:520px;margin:0 auto 1rem;">
+    Let's build something great together.
+  </h2>
+  <p class="fade-up" data-key="contact_sub" style="color:var(--muted);font-size:.9rem;position:relative;z-index:1;">Drop me a line — I respond within 24 hours.</p>
+  <a href="mailto:mvanoivan8@gmail.com" class="contact-email">mvanoivan8@gmail.com</a>
+  <div class="social-links fade-up">
+    <a href="#" class="social-link">LinkedIn</a>
+    <a href="#" class="social-link">GitHub</a>
+    <a href="#" class="social-link">Dribbble</a>
+    <a href="#" class="social-link">Twitter / X</a>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <p data-key="footer_copy">© 2026 Mvano Ivan. All rights reserved.</p>
+  <p data-key="footer_loc">Kigali, Rwanda</p>
+</footer>
+
+<script>
+/* ══════════════════════════════════
+   TRANSLATIONS
+══════════════════════════════════ */
+const i18n = {
+  en: {
+    nav_about:'About', nav_work:'Work', nav_exp:'Experience', nav_contact:'Contact',
+    hero_available:'Available for work',
+    hero_bio:'Creative developer & designer crafting memorable digital experiences. I bring ideas to life through clean code, purposeful design, and a deep love for detail.',
+    hero_cta_work:'View Work', hero_cta_contact:'Get in Touch', hero_open:'Open to Projects',
+    about_label:'About Me',
+    about_title:'Building things that<br>matter, beautifully.',
+    about_bio:"I'm Mvano Ivan, a multidisciplinary creative based in Kigali. I specialize in building elegant digital products — from pixel-perfect interfaces to robust backend systems. My approach blends technical precision with genuine creative thinking.",
+    stat_years:'Years of Experience', stat_projects:'Projects Delivered',
+    stat_clients:'Happy Clients', stat_awards:'Awards & Recognition',
+    sk1_name:'Frontend Dev', sk1_desc:'Vue, React, Next.js, TypeScript, Tailwind — building interfaces that delight and perform.',
+    sk2_name:'UI / UX Design', sk2_desc:'Figma, user research, prototyping — designing flows that feel inevitable.',
+    sk3_name:'Backend Systems', sk3_desc:'Node.js, Python, PostgreSQL — scalable architecture under the hood.',
+    sk4_name:'Brand & Identity', sk4_desc:'Visual identities that communicate essence and build lasting recognition.',
+    work_label:'Featured Work', work_title:'Two projects that<br>define my craft.',
+    p1_type:'Tourism & Travel Platform',
+    p1_desc:"A comprehensive digital platform celebrating Rwanda's breathtaking landscapes, culture, and heritage. Designed to connect travellers with authentic Rwandan experiences — from the misty mountains of Volcanoes National Park to the shores of Lake Kivu.",
+    p1_h1:"Interactive map of Rwanda's top destinations and hidden gems",
+    p1_h2:'Tour booking engine with local guide profiles',
+    p1_h3:'Multilingual support: Kinyarwanda, English, French',
+    p1_h4:'Community storytelling — traveller photos & reviews',
+    p2_type:'Food & Recipe Discovery App',
+    p2_desc:'A vibrant recipe discovery and food community platform where home cooks and food lovers share, save, and explore dishes from across Africa and beyond. FlavourNest transforms the way people find and create meals together.',
+    p2_h1:'Smart recipe search with dietary filters and cuisine tags',
+    p2_h2:'Step-by-step cooking mode with timers & ingredient scaling',
+    p2_h3:'User profiles, collections, and social follows',
+    p2_h4:'Local ingredient substitutions for East African markets',
+    proj_cta:'View Case Study ↗',
+    exp_label:'Experience', exp_title:"Where I've<br>been building.",
+    exp_intro:'A journey through agencies, startups, and independent practice — each chapter sharpening a different edge.',
+    e1_role:'Senior Frontend Engineer', e1_co:'Andela · Remote',
+    e1_desc:'Leading frontend architecture for enterprise SaaS clients across Africa and the US. Mentoring junior engineers and driving design system adoption.',
+    e2_role:'UI/UX Designer & Developer', e2_co:'Pixel Labs · Kigali',
+    e2_desc:'Designed and built digital products for fintech and health clients. Led the end-to-end process from user research to production-ready code.',
+    e3_role:'Junior Web Developer', e3_co:'Irembo · Kigali',
+    e3_desc:"Contributed to Rwanda's digital government services platform. Built accessible, multilingual interfaces used by millions of citizens.",
+    e4_role:'Freelance Designer', e4_co:'Self-employed',
+    e4_desc:'Brand identities, landing pages, and mobile apps for local startups and NGOs across East Africa.',
+    contact_label:'Get in Touch', contact_title:"Let's build something great together.",
+    contact_sub:'Drop me a line — I respond within 24 hours.',
+    footer_copy:'© 2026 Mvano Ivan. All rights reserved.', footer_loc:'Kigali, Rwanda',
+  },
+  rw: {
+    nav_about:'Ibyerekeye', nav_work:'Akazi', nav_exp:'Uburambe', nav_contact:'Wasiliana',
+    hero_available:'Nshaka akazi',
+    hero_bio:"Umushinga wo gukora no gushushanya ibintu bidasangwa. Nshyira ibitekerezo mu bikorwa binyuze mu kode nziza, ishusho ifite intego, no gukunda ibintu bitoyi.",
+    hero_cta_work:'Reba Akazi', hero_cta_contact:'Wasiliana', hero_open:'Nshaka imishinga mishya',
+    about_label:'Ibyerekeye',
+    about_title:'Kubaka ibintu bifite<br>ingufu no kuba byiza.',
+    about_bio:"Ndi Mvano Ivan, umuhanga mu bikorwa byinshi wo mu Kigali. Nzobereye mu kubaka ibikoresho by'ikoranabuhanga by'inzobere — kuva ku mashusho arambye kugeza ku sisitemu z'inyuma. Uburyo bwanjye bushyira hamwe ubuhanga bwa tekiniki n'ubwenge bwo gushushanya.",
+    stat_years:"Imyaka y'uburambe", stat_projects:'Imishinga yarangijwe',
+    stat_clients:'Abakiriya bashimiye', stat_awards:"Ibihembo n'agaciro",
+    sk1_name:'Gukora Frontend', sk1_desc:"Vue, React, Next.js, TypeScript, Tailwind — kubaka ibiboneka bishimisha kandi bikora neza.",
+    sk2_name:'Ishusho ya UI/UX', sk2_desc:"Figma, ubushakashatsi ku bakoresha, ingero — gushushanya inzira zisanzwe.",
+    sk3_name:'Sisitemu ya Backend', sk3_desc:"Node.js, Python, PostgreSQL — ibikorwa bya tekiniki mu mwirondoro.",
+    sk4_name:'Ikimenyetso & Indangagaciro', sk4_desc:"Ikimenyetso gishushanya utuye kandi cyubakwa mu gihe kirekire.",
+    work_label:'Akazi Gatoranijwe', work_title:'Imishinga<br>nshimira.',
+    p1_type:"Urubuga rw'Ingendo",
+    p1_desc:"Urubuga rw'ikoranabuhanga rwuzuye rugaragaza inyabutatu ya Rwanda, umuco n'umurage. Rwaremwe guhuza abajya kureba n'ibikorwa by'ukuri bya Rwanda — kuva ku misozi y'ibirunga kugeza ku nkengero za Lac Kivu.",
+    p1_h1:"Ikarita y'aho gusura muri Rwanda",
+    p1_h2:"Ubushobozi bwo gufata ingendo n'amafoto y'abayobozi",
+    p1_h3:'Indimi nyinshi: Ikinyarwanda, Icyongereza, Igifaransa',
+    p1_h4:"Inkuru z'abajya kureba — amafoto n'ibisubizo",
+    p2_type:'Porogaramu yo Gushaka Indyo',
+    p2_desc:"Urubuga rw'ibiribwa n'umuryango wo gutangaza indyo aho abateka mu rugo n'abakunzi b'ibiribwa basangira, babika kandi bashakisha amafunguro. FlavourNest ihindura uburyo abantu basanga kandi bakora amafunguro hamwe.",
+    p2_h1:'Gushakisha indyo zifite inzira zo gutunganya',
+    p2_h2:"Uburyo bwo guteka intambwe ku intambwe hamwe n'amasaha",
+    p2_h3:"Profili z'abakoresha, ikusanyirizamakuru, n'abakurikira",
+    p2_h4:"Gusimbuza ibikoresho by'akarere mu masoko y'Afurika y'Iburasirazuba",
+    proj_cta:'Reba Inyandiko ↗',
+    exp_label:'Uburambe', exp_title:"Aho nakoraga<br>n'ubwenge.",
+    exp_intro:"Urugendo runyuze mu masosiyete, ibikorwa bishya, n'akazi k'ubwite — buri gice gishyira ubumenyi bushya.",
+    e1_role:'Injiniya ya Frontend Mukuru', e1_co:'Andela · Kure',
+    e1_desc:"Nayoboye imiterere ya frontend y'abakiriya b'inkozi mu Afurika no muri Amerika. Niga abinjiniya bato kandi ngashyigikira gukoresha sisitemu y'ishusho.",
+    e2_role:'Umushushanya wa UI/UX & Umushinga', e2_co:'Pixel Labs · Kigali',
+    e2_desc:"Nashushanya no kubaka ibikoresho by'ikoranabuhanga by'abakiriya. Nayoboye inzira yose kuva ku bushakashatsi bw'abakoresha kugeza ku kode ikora neza.",
+    e3_role:'Injiniya ya Mbere ya Web', e3_co:'Irembo · Kigali',
+    e3_desc:"Narinze serivisi z'leta za Rwanda mu ikoranabuhanga. Nakoreye ibiboneka bifite uburenganzira bwa bose, bifite indimi nyinshi bikoresha n'abantu miliyoni.",
+    e4_role:'Umushushanya wo Kwigenga', e4_co:'Ubwite',
+    e4_desc:"Ikimenyetso cy'ubucuruzi, imbuga, n'porogaramu za telefone y'amashyirahamwe mashya no mu miryango idaharanira inyungu muri Afurika y'Iburasirazuba.",
+    contact_label:'Wasiliana', contact_title:'Twubake ikintu gikomeye hamwe.',
+    contact_sub:'Nunguraho — nsubiza mu masaha 24.',
+    footer_copy:'© 2026 Mvano Ivan. Uburenganzira bwose burarindwa.', footer_loc:'Kigali, Rwanda',
+  }
+};
+
+/* ══════════════════════════════════
+   STATE
+══════════════════════════════════ */
+let currentLang = 'en';
+let isDark = false;
+
+/* ── Language ── */
+function setLang(lang) {
+  currentLang = lang;
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-rw').classList.toggle('active', lang === 'rw');
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const val = i18n[lang][el.dataset.key];
+    if (val !== undefined) el.innerHTML = val;
+  });
+}
+
+/* ── Theme ── */
+function toggleTheme() {
+  isDark = !isDark;
+  document.body.classList.toggle('dark', isDark);
+  document.getElementById('theme-icon').textContent  = isDark ? '☀️' : '🌙';
+  document.getElementById('theme-label').textContent = isDark ? 'Light' : 'Dark';
+  document.getElementById('btn-theme').classList.toggle('active', isDark);
+}
+
+/* ── Cursor ── */
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top  = e.clientY + 'px';
+});
+document.querySelectorAll('a, button, .project-card-big, .skill-card').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('expand'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('expand'));
+});
+
+/* ── Scroll fade-up ── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) setTimeout(() => entry.target.classList.add('visible'), i * 90);
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+/* ── Photo upload ── */
+function loadPhoto(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = document.getElementById('photo-display');
+    const placeholder = document.getElementById('photo-placeholder');
+    const changeBtn = document.getElementById('photo-change-btn');
+    img.src = e.target.result;
+    img.style.display = 'block';
+    placeholder.style.display = 'none';
+    changeBtn.style.display = 'block';
+    // add cursor expand to portrait
+    document.getElementById('portrait-img').addEventListener('mouseenter', () => cursor.classList.add('expand'));
+    document.getElementById('portrait-img').addEventListener('mouseleave', () => cursor.classList.remove('expand'));
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ── Marquee duplicate ── */
+const track = document.getElementById('marquee');
+track.innerHTML += track.innerHTML;
+</script>
+</body>
+</html>
